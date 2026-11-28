@@ -6,7 +6,9 @@
  if (!recipe || !photo || !area) return;
  const userAgent = navigator.userAgent;
  const safariOnIOS = /iPhone|iPad|iPod/.test(userAgent) && /Version\/\S+.*Safari\//.test(userAgent);
- if (safariOnIOS || navigator.standalone === true) area.classList.add('ModalReceta_Imagen--safari-ios');
+ const standalone = navigator.standalone === true;
+ if (safariOnIOS || standalone) area.classList.add('ModalReceta_Imagen--safari-ios');
+ if (safariOnIOS && !standalone) area.classList.add('ModalReceta_Imagen--safari-tab');
  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
  const trigger = document.createElement('button');
  trigger.type = 'button';
