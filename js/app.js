@@ -139,7 +139,7 @@ function esRutaInicio(url) {
 	return url.pathname.endsWith('/') || /(?:^|\/)index\.html$/.test(url.pathname);
 }
 
-function navbarCuentaArtwork(mobile) { return mobile ? `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169.02 48.89" fill="#8b0000"><g data-reveal-word="" style="--word:0"><use href="./images/navbar/CTA_mobile_v2_shapes.svg?v=shapes-20261118#word-0"/></g><g data-reveal-word="" style="--word:1"><use href="./images/navbar/CTA_mobile_v2_shapes.svg?v=shapes-20261118#word-1"/></g><g data-reveal-word="" style="--word:2"><use href="./images/navbar/CTA_mobile_v2_shapes.svg?v=shapes-20261118#word-2"/></g><g data-reveal-word="" style="--word:3"><use href="./images/navbar/CTA_mobile_v2_shapes.svg?v=shapes-20261118#word-3"/></g><g data-reveal-word="" style="--word:4"><use href="./images/navbar/CTA_mobile_v2_shapes.svg?v=shapes-20261118#word-4"/></g></svg>` : `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 81.67 49.45" fill="#8b0000"><g data-reveal-word="" style="--word:0"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-0"/></g><g data-reveal-word="" style="--word:1"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-1"/></g><g data-reveal-word="" style="--word:2"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-2"/></g><g data-reveal-word="" style="--word:3"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-3"/></g></svg>`; }
+function navbarCuentaArtwork() { return `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 81.67 49.45" fill="#8b0000"><g data-reveal-word="" style="--word:0"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-0"/></g><g data-reveal-word="" style="--word:1"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-1"/></g><g data-reveal-word="" style="--word:2"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-2"/></g><g data-reveal-word="" style="--word:3"><use href="./images/navbar/CTA_Navbar_shapes.svg?v=shapes-20261118#word-3"/></g></svg>`; }
 
 function renderizarMenu(categoriaActiva) {
 	const menuDesktop = document.querySelector('.MenuDesktop');
@@ -149,7 +149,7 @@ function renderizarMenu(categoriaActiva) {
 		menuDesktop.innerHTML = CATEGORIAS.map(categoria => `
 			<a href="${urlCategoria(categoria.id)}" data-categoria="${textoSeguro(categoria.id)}"${categoria.id === categoriaActiva ? ' class="activo" aria-current="page"' : ''}>${textoSeguro(categoria.nombre)}<span class="NavStroke" aria-hidden="true" style="--stroke:url('../images/navbar/stroke-${({frios:8,guisos:6,pasta:1,carnes:4,pescado:3,huevos:9,otros:2,postres:7})[categoria.id]??0}.svg?v=burgundy-20261118')"></span></a>`).join('');
 
-		menuDesktop.insertAdjacentHTML('beforeend', `<a class="MenuCuenta" href="./participa.html" aria-label="La Cuenta">${navbarCuentaArtwork(false)}</a>`);
+		menuDesktop.insertAdjacentHTML('beforeend', `<a class="MenuCuenta" href="./participa.html" aria-label="La Cuenta">${navbarCuentaArtwork()}</a>`);
 		const activo = menuDesktop.querySelector('.MenuDesktop a.activo');
 		if (activo) {
 			let idAnterior = null;
@@ -209,7 +209,10 @@ function renderizarMenu(categoriaActiva) {
 				<span class="MenuMobile_Numero">${dosDigitos(indice + 1)}</span>
 				<span class="MenuMobile_Nombre">${textoSeguro(categoria.nombre)}</span>
 			</a>`).join('');
-		menuMobile.insertAdjacentHTML('beforeend', `<a class="MenuCuenta" href="./participa.html" aria-label="Un café y la cuenta">${navbarCuentaArtwork(true)}</a>`);
+		menuMobile.insertAdjacentHTML('beforeend', `<a class="MenuCuenta" href="./participa.html">
+			<span class="MenuCuenta_Boton">Añade una receta más</span>
+			<span class="MenuCuenta_Descripcion">O reporta un error en alguna receta.</span>
+		</a>`);
 	}
 }
 
@@ -239,7 +242,7 @@ function iniciarMenuMovil() {
 	if (!boton || !menu || !cabecera) return;
 	const reducido = matchMedia('(prefers-reduced-motion: reduce)');
 	const propiedades = ['position', 'top', 'left', 'right', 'width', 'paddingTop'];
- const entradas = [...menu.querySelectorAll('.MenuMobile_Titulo,.MenuCuenta')];
+ const entradas = [...menu.querySelectorAll('.MenuMobile_Titulo')];
  const observarEntradas = new IntersectionObserver(entries=>{
   if (!menu.classList.contains('is-open') || !menu.classList.contains('is-menu-settled')) return;
   for (const entry of entries) if(entry.isIntersecting){entry.target.classList.add('is-word-entered');observarEntradas.unobserve(entry.target);}

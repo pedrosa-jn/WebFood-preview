@@ -1,8 +1,7 @@
-/* Supplied handwritten CTA, rendered inline so the bundled font is available. */
+/* Handwritten desktop link to La Cuenta. */
 .SiteHeader .MenuDesktop a.MenuCuenta{position:relative;display:flex;align-items:center;justify-content:center;flex:none;align-self:center;width:76px;height:54px;margin:0 16px 0 32px;padding:4px 0;background:none;border:0;border-radius:0;overflow:visible;transform:none}
 .MenuCuenta svg{display:block;width:100%;height:auto;overflow:visible}
 .SiteHeader .MenuDesktop a.MenuCuenta::after,.SiteHeader .MenuMobile_Categorias a.MenuCuenta::before{display:none}
-.SiteHeader .MenuMobile_Categorias a.MenuCuenta{display:block;align-self:flex-start;width:min(240px,70%);height:auto;min-height:44px;margin:28px 24px 38px;padding:6px 0;background:none;border:0;border-radius:0;transform:none}
 .MenuCuenta:focus-visible{outline:2px solid #0a0c24;outline-offset:6px}
 .MenuDesktop_Indicador{display:none!important}
 .SiteHeader .MenuDesktop a[data-categoria]{position:relative;transform:none}
@@ -36,7 +35,6 @@
 .MenuCuenta [data-reveal-word]{transform-box:fill-box;transform-origin:center;opacity:1}
 .SiteHeader .MenuMobile_Nombre{color:#8b0000}
 .SiteHeader .MenuMobile_Numero{color:#0a0c24}
-.SiteHeader .MenuMobile_Categorias a.MenuCuenta{align-self:center;margin-left:auto;margin-right:auto}
 .MenuMobile_Titulo svg{display:block;width:min(300px,82vw);height:auto;margin:0 auto;overflow:visible}
 .SiteHeader .MenuMobile_Titulo{margin:34px 0 38px;height:auto;min-height:0}
 
@@ -64,9 +62,22 @@
  .SiteHeader .MenuMobile_Numero,.SiteHeader .MenuMobile_Nombre{font-size:clamp(30px,9.2vw,46px);line-height:1;font-weight:900;letter-spacing:0;}
  .SiteHeader .MenuMobile.is-open .MenuMobile_Numero{opacity:1;}
  .SiteHeader .MenuMobile_Categorias>a:not(.MenuCuenta)::before{left:0;right:0;border-top:.5px solid #8b0000;}
- .SiteHeader .MenuMobile_Categorias a.MenuCuenta{position:relative;isolation:isolate;flex:none;align-self:stretch;height:auto!important;width:100%;max-width:none;margin:24px 0 0;padding:32px 0 calc(24px + env(safe-area-inset-bottom,0px));}
- .SiteHeader .MenuMobile_Categorias a.MenuCuenta svg{position:relative;z-index:1;width:52%;max-width:260px;margin:auto;}
- .SiteHeader .MenuMobile_Categorias a.MenuCuenta::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,rgba(139,0,0,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(139,0,0,.16) 1px,transparent 1px);background-size:21px 21px;background-position:center bottom;mask-image:linear-gradient(to bottom,transparent,#000 65%);}
+ .SiteHeader .MenuMobile_Categorias a.MenuCuenta{
+  position:relative;isolation:isolate;display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:0;width:100%;margin:24px 0 0;padding:32px 16px calc(24px + env(safe-area-inset-bottom,0px));
+  color:#8b0000;text-align:center;text-transform:none;
+ }
+ .SiteHeader .MenuMobile_Categorias a.MenuCuenta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,rgba(139,0,0,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(139,0,0,.16) 1px,transparent 1px);background-size:21px 21px;background-position:center bottom;mask-image:linear-gradient(to bottom,transparent,#000 65%);}
+ .MenuCuenta_Boton{
+  display:grid;place-items:center;box-sizing:border-box;width:180px;max-width:100%;min-height:44px;
+  padding:4px 12px;border:1px solid #f5f5f0;border-radius:20px;background:#8b0000;color:#f5f5f0;
+  font:700 1.05rem "Barlow Condensed",sans-serif;text-transform:uppercase;
+ }
+ .MenuCuenta_Descripcion{font:400 1rem/1.2 "Barlow Condensed",sans-serif}
+ .MenuCuenta:focus-visible .MenuCuenta_Boton{outline:2px solid #8b0000;outline-offset:3px;border-color:#8b0000;background:#f5f5f0;color:#8b0000}
+}
+@media(max-width:700px) and (hover:hover) and (pointer:fine){
+ .MenuCuenta:hover .MenuCuenta_Boton{border-color:#8b0000;background:#f5f5f0;color:#8b0000}
 }
 
 
