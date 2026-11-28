@@ -29,10 +29,16 @@
 /* The mobile recipe remains one scrolling sheet, including its photo. */
 @media(max-width:700px){
  .ModalReceta_Imagen{
+  --recipe-photo-height:max(0px,calc(var(--recipe-sheet-height) - 2 * var(--recipe-frame-border) - var(--recipe-header-height) - var(--recipe-title-height,130px)));
   display:block;position:relative;inset:auto;width:100%;aspect-ratio:auto;flex:0 0 auto;background:rgb(139,0,0);
-  height:max(0px,calc(var(--recipe-sheet-height) - 2 * var(--recipe-frame-border) - var(--recipe-header-height) - var(--recipe-title-height,130px)));
+  height:var(--recipe-photo-height);
  }
  .ModalReceta_Imagen img{display:block;width:100%;height:100%;object-fit:contain;}
+ /* Taller iOS viewports can leave extra space around the contained photo. */
+ .ModalReceta_Imagen--safari-ios{height:auto;}
+ .ModalReceta_Imagen--safari-ios img{
+  height:auto;max-height:var(--recipe-photo-height);aspect-ratio:auto 1284 / 1400;
+ }
  .ModalReceta_Imagen.is-placeholder{display:none;}
  .RecipePhotoTrigger{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;}
  .RecipePhotoTrigger:focus-visible{outline:2px solid rgb(245,245,240);outline-offset:-8px;}
