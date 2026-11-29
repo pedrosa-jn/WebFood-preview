@@ -524,13 +524,25 @@ html{scrollbar-gutter:stable;}
 .cursor-dialog-native dialog[open] :is(input,textarea){cursor:text!important}
 .cursor-dialog-native dialog[open] :is(button,select,a){cursor:pointer!important}
 
-/* Home lettering is drawn within its original text box; search and section geometry stay intact. */
-.SEC_Titulo--home .Title--composed{position:relative}
-.HomeTitleReserve{visibility:hidden}
+/* Reserve the existing title heights independently of font loading. */
+.SEC_Titulo--home .Title--composed{position:relative;height:calc(1.5em + 2.66rem)}
+@media(max-width:367px){
+	.SEC_Titulo--home .Title--composed{height:calc(2.25em + 2.66rem)}
+}
 .HomeTitleArtwork{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:588/360;overflow:visible;fill:#8b0000}
 .HomeTitleScript{font-family:"Playfair Display",serif;font-weight:400;font-style:italic;letter-spacing:0}
 .HomeTitleBlock{font-family:"Barlow Condensed",sans-serif;font-weight:900;letter-spacing:-.02em}
 .HomeTitleScript--de{letter-spacing:-.09em}
+
+@font-face{
+	font-family:"Home category fallback";font-weight:900;
+	src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Noto Sans Bold");
+	size-adjust:73%;
+}
+.CAT_Title{font-family:"Barlow Condensed","Home category fallback",sans-serif;white-space:nowrap}
+@media(max-width:360px){
+	#Categorias > :first-child .CAT_TitleInk{width:min-content;white-space:normal}
+}
 
 /* Search: equal optical spacing and an outline that builds without moving layout. */
 .SEC_Titulo--home .Buscador{column-gap:18px;border-color:transparent;box-shadow:none}

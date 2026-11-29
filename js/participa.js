@@ -12,6 +12,19 @@ function fitParticipationPaper(){
   paper.style.removeProperty('zoom');
  }
 }
-fitParticipationPaper();
-play();
+if(paper){
+ const prepararImpresion=async()=>{
+  void paper.offsetHeight;
+  let limite;
+  const aTiempo=await Promise.race([
+   document.fonts.ready.then(()=>true),
+   new Promise(resolve=>{limite=setTimeout(()=>resolve(false),2400);})
+  ]);
+  clearTimeout(limite);
+  if(!aTiempo)paper.classList.add('paper--fallback-font');
+  fitParticipationPaper();
+  play();
+ };
+ void prepararImpresion();
+}
 window.addEventListener('resize',fitParticipationPaper);

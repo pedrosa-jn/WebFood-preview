@@ -62,6 +62,8 @@
  .SiteHeader .MenuMobile_Numero,.SiteHeader .MenuMobile_Nombre{font-size:clamp(30px,9.2vw,46px);line-height:1;font-weight:900;letter-spacing:0;}
  .SiteHeader .MenuMobile.is-open .MenuMobile_Numero{opacity:1;}
  .SiteHeader .MenuMobile_Categorias>a:not(.MenuCuenta)::before{left:0;right:0;border-top:.5px solid #8b0000;}
+}
+@media(max-width:700px), (hover:none) and (pointer:coarse){
  .SiteHeader .MenuMobile_Categorias a.MenuCuenta{
   position:relative;isolation:isolate;display:grid;flex:none;grid-template-columns:minmax(0,max-content);justify-content:center;gap:8px;
   min-height:0;width:100%;margin:24px 0 0;padding:32px 16px calc(24px + env(safe-area-inset-bottom,0px));

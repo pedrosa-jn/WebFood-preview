@@ -379,6 +379,11 @@
  searchButton.addEventListener('click',open);
  closeButton.addEventListener('click',()=>close());
  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+ dialog.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.defaultPrevented||e.isComposing)return;
+  e.preventDefault();
+  close();
+ });
  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
  dialog.addEventListener('close',()=>{unlockBackground();restorePosition();searchButton.setAttribute('aria-expanded','false');toggleButton.setAttribute('aria-expanded','false');});
  input.addEventListener('input',update);

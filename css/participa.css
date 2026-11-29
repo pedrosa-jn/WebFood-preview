@@ -18,6 +18,7 @@ body{background:#f5f5f0}
 .ParticipateYours{font-size:clamp(60px,22.6cqw,244px);line-height:.9;letter-spacing:-.025em;white-space:nowrap}
 .ParticipateScene .paper-elevation{justify-self:center;align-self:end;width:360px;max-width:none}
 .ParticipateScene .ticket{margin:0}
+.ParticipateScene .paper--fallback-font :is(.ticket,.choice-action){font-family:system-ui,sans-serif}
 .ParticipateScene .question{color:#0a0c24}
 @media(max-width:700px){
  .ParticipateScene{display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 16px 0;min-height:0}

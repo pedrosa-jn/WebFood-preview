@@ -254,7 +254,7 @@ function iniciarMenuMovil() {
  };
 
 
-	let bloqueo = null, temporizador = 0;
+	let bloqueo = null, temporizador = 0, reabrirAlCerrar = false;
 	const bloquear = () => {
 		if (bloqueo) return;
 		const altura = cabecera.getBoundingClientRect().height;
@@ -271,6 +271,12 @@ function iniciarMenuMovil() {
 		if (boton.getAttribute('aria-expanded') === 'true') return;
 		clearTimeout(temporizador);
 		menu.classList.remove('is-closing');
+		if (reabrirAlCerrar) {
+			reabrirAlCerrar = false;
+			void menu.offsetHeight;
+			abrir();
+			return;
+		}
 		document.body.classList.remove('MenuMobile-open','MenuMobile-closing');
 		cabecera.style.removeProperty('border-bottom-color');
 		if (!bloqueo) return;
@@ -284,6 +290,7 @@ function iniciarMenuMovil() {
 	};
 	const cerrar = (devolverFoco=false,inmediato=false) => {
 		if (!bloqueo) return;
+		reabrirAlCerrar = false;
 		boton.setAttribute('aria-expanded','false');
 		boton.setAttribute('aria-label','Abrir menú');
 		menu.setAttribute('aria-hidden','true'); menu.inert=true;
@@ -296,8 +303,7 @@ function iniciarMenuMovil() {
 		if (inmediato || reducido.matches) terminarCierre();
 		else temporizador=window.setTimeout(terminarCierre,650);
 	};
-	boton.addEventListener('click',()=>{
-		if (boton.getAttribute('aria-expanded')==='true') {cerrar();return;}
+	const abrir = () => {
 		clearTimeout(temporizador);
 		bloquear();
 		menu.inert=false;
@@ -307,6 +313,11 @@ function iniciarMenuMovil() {
 		menu.classList.remove('is-closing');menu.classList.add('is-open');
  observarEntradas.disconnect();menu.classList.remove('is-menu-settled');entradas.forEach(el=>el.classList.remove('is-word-entered'));
  if(reducido.matches)animarEntradas();
+	};
+	boton.addEventListener('click',()=>{
+		if (boton.getAttribute('aria-expanded')==='true') {cerrar();return;}
+		if (menu.classList.contains('is-closing')) {reabrirAlCerrar = !reabrirAlCerrar;return;}
+		abrir();
 	});
 	menu.addEventListener('transitionend',e=>{if(e.target!==menu||e.propertyName!=='transform')return;if(menu.classList.contains('is-closing'))terminarCierre();else animarEntradas();});
 	menu.addEventListener('click',e=>{if(e.target.closest('a[href]'))cerrar(false,true);});
@@ -679,11 +690,11 @@ function iniciarModal(recetas, categoriaId, rejilla) {
 		modal.focus({preventScroll:true});
 	};
 
-	const cerrar = () => {
-		if (!modal.classList.contains('activo')) return;
+	const cerrar = ({limpiarEnlace = true} = {}) => {
+		if (!modal.classList.contains('activo') || modal.classList.contains('is-closing')) return;
 		modal.classList.add('is-closing');
 		modal.setAttribute('aria-hidden', 'true');
-		history.replaceState(null, '', `${location.pathname}${location.search}`);
+		if (limpiarEnlace) history.replaceState(null, '', `${location.pathname}${location.search}`);
 		const duracion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0
 			: window.matchMedia('(max-width:700px)').matches ? 640 : 400;
 		temporizadorCierre = window.setTimeout(() => {
@@ -728,11 +739,21 @@ function iniciarModal(recetas, categoriaId, rejilla) {
 		}
 	});
 
-	if (location.hash) {
+	const abrirDesdeEnlace = () => {
 		let id;
 		try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ''; }
-		abrir(id);
-	}
+		const enlace = id && rejilla.querySelector(`a[data-id="${CSS.escape(id)}"]`);
+		if (enlace) abrir(id, enlace);
+		else cerrar({limpiarEnlace:false});
+	};
+	window.addEventListener('hashchange', abrirDesdeEnlace);
+	if (location.hash && vistaMovil.matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+		const hashInicial = location.hash;
+		// Let the closed sheet render once before opening it on a fresh navigation.
+		requestAnimationFrame(() => requestAnimationFrame(() => {
+			if (location.hash === hashInicial && !modal.classList.contains('activo')) abrirDesdeEnlace();
+		}));
+	} else abrirDesdeEnlace();
 }
 
 function iniciarBuscador() {
@@ -877,8 +898,12 @@ function iniciarBuscador() {
 		else if (siguiente < enlaces.length) enlaces[siguiente].focus();
 		evento.preventDefault();
 	});
-	input.closest('.Buscador')?.addEventListener('focusout', evento => {
-		if (!evento.currentTarget.contains(evento.relatedTarget)) ocultarResultados();
+	buscador?.addEventListener('focusout', evento => {
+		// A tap on a link can blur the input without giving that link focus on iOS.
+		if (evento.relatedTarget && !buscador.contains(evento.relatedTarget)) ocultarResultados();
+	});
+	document.addEventListener('click', evento => {
+		if (!buscador?.contains(evento.target) && input.getAttribute('aria-expanded') === 'true') ocultarResultados();
 	});
 }
 
