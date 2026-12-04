@@ -1944,7 +1944,7 @@ const RECETAS = [
     "autor": "",
     "tiempo": "",
     "dificultad": "",
-    "imagen": "",
+    "imagen": "Recetas_IMG/Carnes_Carrillada_Casera_20261204.jpg",
     "ingredientes": [
       "Tres cebollas",
       "Cinco dientes de ajo",
@@ -2593,7 +2593,7 @@ const RECETAS = [
     "autor": "",
     "tiempo": "40 min",
     "dificultad": "Media",
-    "imagen": "",
+    "imagen": "Recetas_IMG/Otros_Empanada_Atun_20261204.jpg",
     "ingredientes": [
       "2 láminas de hojaldre\n4 latas de atún de 80 gramos (de peso neto) (el peso escurrido es de 56 gramos)\n3 cebollas medianas\n1 pimiento rojo (de los gordos para asar)\n1 pimiento verde italiano (de los alargados para sofrito)\n2 tomates grandes maduros\n3 dientes de ajo\n1 cucharada pequeña de pimentón (del normal o dulce)\n1/2 vaso de aceite de girasol (unos 125 ml)\nSal y pimienta negra molida"
     ],
