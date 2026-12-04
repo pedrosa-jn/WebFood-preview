@@ -1004,25 +1004,12 @@ function iniciarIntroPortada() {
 }
 
 function cargarArteFooter() {
+	// Compatibilidad con el HTML anterior guardado en caché; el nuevo ya contiene el arte.
 	const arte = document.querySelector('[data-footer-artwork]');
 	if (!arte) return;
-	const enlace = arte.closest('a');
-	const cargar = () => {
-		observador?.disconnect();
-		for (const pieza of arte.querySelectorAll('[data-part]')) {
-			pieza.setAttribute('href', `${arte.dataset.footerArtwork}#${pieza.dataset.part}`);
-		}
-		enlace.removeEventListener('focus', cargar);
-	};
-	const observador = 'IntersectionObserver' in window
-		? new IntersectionObserver(entradas => {
-			if (entradas.some(entrada => entrada.isIntersecting)) cargar();
-		}, {rootMargin: '640px 0px'})
-		: null;
-	if (observador) {
-		observador.observe(enlace);
-		enlace.addEventListener('focus', cargar);
-	} else cargar();
+	for (const pieza of arte.querySelectorAll('[data-part]')) {
+		if (!pieza.hasAttribute('href')) pieza.setAttribute('href', `${arte.dataset.footerArtwork}#${pieza.dataset.part}`);
+	}
 }
 
 function animarEnlaceFooter() {
@@ -1097,11 +1084,47 @@ function iniciarReboteFooter() {
  window.addEventListener('resize',()=>{animaciones.forEach(a=>a.cancel());yAnterior=Math.max(0,scrollY);tiempoAnterior=performance.now();preparado=false;},{passive:true});
 }
 
+function completarImagenFooter(imagen, origen) {
+	if (!imagen || !origen) return;
+	const recurso = new Image();
+	recurso.className = imagen.className;
+	recurso.alt = imagen.alt;
+	for (const atributo of ['width', 'height']) {
+		if (imagen.hasAttribute(atributo)) recurso.setAttribute(atributo, imagen.getAttribute(atributo));
+	}
+	recurso.decoding = 'async';
+	recurso.fetchPriority = 'low';
+	recurso.addEventListener('load', async () => {
+		// No quitar la imagen visible hasta que su sustituta esté lista para pintarse.
+		if (typeof recurso.decode === 'function') {
+			try { await recurso.decode(); } catch { return; }
+		}
+		if (imagen.isConnected) imagen.replaceWith(recurso);
+	}, {once:true});
+	recurso.src = origen;
+}
+
 function iniciarLogoAnimado() {
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	document.querySelectorAll('[data-animated-src]').forEach(imagen => {
-		imagen.src = reduceMotion.matches ? imagen.dataset.staticSrc : imagen.dataset.animatedSrc;
-	});
+	const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+	const logo = document.querySelector('.FooterLogo[data-animated-src]');
+	const casa = document.querySelector('[data-footer-highres]');
+	if (casa) completarImagenFooter(casa, casa.dataset.footerHighres);
+	if (!logo) return;
+	const origen = () => reducido.matches ? logo.dataset.staticSrc : logo.dataset.animatedSrc;
+	// El HTML antiguo se puede conservar en caché durante el despliegue.
+	if (!logo.getAttribute('src')?.startsWith('data:')) {
+		logo.src = origen();
+		return;
+	}
+	const cargar = () => completarImagenFooter(logo, origen());
+	// El primer fotograma ya está visible. La animación se carga cerca del footer,
+	// sin competir con las imágenes de las recetas ni ocultar el logo mientras llega.
+	if ('IntersectionObserver' in window && !reducido.matches) {
+		const observador = new IntersectionObserver(entradas => {
+			if (entradas.some(e => e.isIntersecting)) { observador.disconnect(); cargar(); }
+		}, {rootMargin:'1600px 0px'});
+		observador.observe(logo);
+	} else cargar();
 }
 
 function iniciarCursorMorph() {
